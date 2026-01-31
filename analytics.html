@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Analytics</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+.dashboard {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 25px;
+}
+.panel {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+canvas { height: 220px !important; }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">AI ANALYTICS</div>
+  <button onclick="window.location.href='index.html'">Back</button>
+</header>
+
+<div class="dashboard">
+  <div class="panel">
+    <h3>Issue Distribution</h3>
+    <canvas id="pieChart"></canvas>
+  </div>
+
+  <div class="panel">
+    <h3>AI Insight</h3>
+    <p>Most Critical: Tsunami Warning</p>
+    <p>Alert Growth Rate: 68%</p>
+    <p>Public Concern Level: High</p>
+  </div>
+</div>
+
+<script>
+new Chart(document.getElementById("pieChart"), {
+  type: "pie",
+  data: {
+    labels: ["Disaster","Politics","Weather","Infrastructure"],
+    datasets: [{ data: [40,25,20,15] }]
+  },
+  options: { maintainAspectRatio:false }
+});
+</script>
+
+</body>
+</html>
